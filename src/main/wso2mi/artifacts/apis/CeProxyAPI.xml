@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+    <api context="/ce" name="CeProxyAPI" xmlns="http://ws.apache.org/ns/synapse">
+        <resource methods="GET" uri-template="/">
+            <inSequence>
+            </inSequence>
+            <faultSequence>
+            </faultSequence>
+        </resource>
+    <resource methods="GET" uri-template="/students">
+    <inSequence>
+    <log category="INFO"   logMessageID="false" logFullPayload="false" >
+    <message>Incoming request to /ce/students</message>
+</log><call >
+    <endpoint key="StudentsEndpoint" />
+  
+</call><log category="INFO"   logMessageID="false" logFullPayload="false" >
+    <message>Response received from Students API</message>
+</log><respond /></inSequence>
+    <faultSequence>
+    </faultSequence>
+</resource><resource methods="GET" uri-template="/projects">
+    <inSequence>
+    <log category="INFO"   logMessageID="false" logFullPayload="false" >
+    <message>Incoming request to /ce/projects</message>
+</log><call >
+    <endpoint key="ProjectsEndpoint" />
+  
+</call><log category="INFO"   logMessageID="false" logFullPayload="false" >
+    <message>Response received from project API</message>
+</log><respond /></inSequence>
+    <faultSequence>
+    </faultSequence>
+</resource></api>
